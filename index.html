@@ -67,7 +67,7 @@
     background: rgba(255,255,255,0.15);
   }
   #btnMusique.actif { background: #e60000; }
-
+  #btnRafraichir { position: fixed; left: 2vw; bottom: 2vw; width: 5vw; height: 5vw; min-width: 48px; min-height: 48px; padding: 0; border-radius: 50%; font-size: 2.4vw; line-height: 1; background: rgba(255,255,255,0.15); }
   /* Liste des vidéos */
   .liste {
     display: grid;
@@ -160,7 +160,7 @@ const VIDEOS = [
     <button class="btn petit bleu" data-retour>← Retour</button>
     <a class="btn petit lienDirect" href="#">▶ Direct</a>
   </div>
-</div>
+</div> 
 
 <!-- ÉCRAN LECTEUR -->
 <div class="ecran cache" id="ecranLecteur">
@@ -173,6 +173,7 @@ const VIDEOS = [
 </div>
 
 <button class="btn" id="btnMusique" title="Musique">🔇</button>
+ <button class="btn" id="btnRafraichir" title="Rafraîchir la page" onclick="location.href = location.pathname + '?v=' + Date.now()">⟳</button>
 <audio id="audio" loop></audio>
 
 <script>
@@ -197,6 +198,7 @@ const VIDEOS = [
     ecranActuel = ecran;
     if (ecran !== 'ecranLecteur') $('lecteur').src = 'about:blank';
     btnMusique.classList.toggle('cache', ecran === 'ecranLecteur' || !MUSIQUE);
+    $('btnRafraichir').classList.toggle('cache', ecran === 'ecranLecteur');
     const premier = $(ecran).querySelector('.carte, .btn');
     if (premier) premier.focus();
   }
@@ -256,7 +258,7 @@ const VIDEOS = [
   document.addEventListener('keydown', (e) => {
     const touches = ['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'];
     if (touches.includes(e.key)) {
-      const elems = [...document.querySelectorAll('#' + ecranActuel + ' .carte, #' + ecranActuel + ' .btn, #btnMusique')]
+            const elems = [...document.querySelectorAll('#' + ecranActuel + ' .carte, #' + ecranActuel + ' .btn, #btnMusique, #btnRafraichir')]
         .filter(el => el.offsetParent !== null);
       let i = elems.indexOf(document.activeElement);
       i = (e.key === 'ArrowLeft' || e.key === 'ArrowUp') ? i - 1 : i + 1;
